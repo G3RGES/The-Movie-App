@@ -15,7 +15,7 @@ axiosInstance.interceptors.request.use(
 
   (error) => {
     // store.dispatch(changeLoaderState(false));
-    Promise.reject(error);
+    return Promise.reject(error);
   }
 );
 
@@ -26,6 +26,6 @@ axiosInstance.interceptors.response.use(
   },
   (error) => {
     // store.dispatch(changeLoaderState(false));
-    Promise.reject(error);
+    return Promise.reject(error);
   }
 );
