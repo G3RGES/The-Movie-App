@@ -59,16 +59,22 @@ const Login = () => {
     e.preventDefault();
 
     if (!inputsError.emailError && !inputsError.passwordError) {
-      setLoginInputs({
-        email: "",
-        password: "",
-      });
-      //   userLogin(auth, loginInputs.email, loginInputs.password);
-      const user = await userLogin(loginInputs.email, loginInputs.password);
-      navigate("/");
-      //   console.log(user.user.accessToken);
-      const userToken = user.user.accessToken;
-      localStorage.setItem("token", userToken);
+      try {
+        const user = await userLogin(loginInputs.email, loginInputs.password);
+        localStorage.setItem("token", user.user.accessToken);
+        setLoginInputs({ email: "", password: "" });
+        navigate("/");
+      } catch (error) {
+        const messages = {
+          "auth/invalid-credential": "Invalid email or password",
+          "auth/user-not-found": "Invalid email or password",
+          "auth/wrong-password": "Invalid email or password",
+          "auth/invalid-email": "Please enter a valid email",
+          "auth/too-many-requests": "Too many attempts. Please try again later",
+          "auth/network-request-failed": "Network error. Please try again",
+        };
+        toast.error(messages[error.code] || "Login failed. Please try again");
+      }
     } else {
       toast.error("Form is not valid");
     }

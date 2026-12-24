@@ -107,16 +107,28 @@ const Register = () => {
         errors.passwordError === "" &&
         errors.confirmPasswordError === "")
     ) {
-      setFormData({
-        name: "",
-        email: "",
-        username: "",
-        password: "",
-        confirmPassword: "",
-      });
-      await userRegister(formData.email, formData.password);
-      navigate("/login");
-      console.log(formData);
+      try {
+        await userRegister(formData.email, formData.password);
+        setFormData({
+          name: "",
+          email: "",
+          username: "",
+          password: "",
+          confirmPassword: "",
+        });
+        toast.success("Account created. Please log in");
+        navigate("/login");
+      } catch (error) {
+        const messages = {
+          "auth/email-already-in-use": "Email is already registered",
+          "auth/invalid-email": "Please enter a valid email",
+          "auth/weak-password": "Password is too weak",
+          "auth/network-request-failed": "Network error. Please try again",
+        };
+        toast.error(
+          messages[error.code] || "Registration failed. Please try again"
+        );
+      }
     } else {
       toast.error("Form is not valid");
     }
