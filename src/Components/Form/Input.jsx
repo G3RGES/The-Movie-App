@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 
 const Input = ({ type, name, placeholder, onChange, value, className }) => {
   const { mode: theme } = useContext(ThemeContext);

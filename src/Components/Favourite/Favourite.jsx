@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { removeFavourite } from "../../store/FavouriteSlice";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 
 const Favourites = () => {
   const dispatch = useDispatch();

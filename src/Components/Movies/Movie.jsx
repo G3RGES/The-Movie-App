@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { addFavourite, removeFavourite } from "../../store/FavouriteSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 
 const Movie = ({ id, title, overview, poster_path }) => {
   const navigate = useNavigate();

@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
 import axiosInstance from "../../AxiosInstance";
 // import { useSelector } from "react-redux";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 
 export default function SearchResults() {
   const { query } = useParams();

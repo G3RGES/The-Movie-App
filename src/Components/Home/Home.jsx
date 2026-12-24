@@ -3,7 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axiosInstance from "../../AxiosInstance";
 // import { useSelector } from "react-redux";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 
 export default function Home() {
   const API_KEY = "d4b6bc723ac291b078823a9b64bd3e08";

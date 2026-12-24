@@ -17,7 +17,7 @@ import Favourite from "./Components/Favourite/Favourite";
 
 import Login from "./Components/Form/Login";
 import Register from "./Components/Form/Register";
-import { ThemeContext } from "./context/theme";
+import { ThemeContext } from "./context/theme-context";
 import { useContext } from "react";
 
 const App = () => {

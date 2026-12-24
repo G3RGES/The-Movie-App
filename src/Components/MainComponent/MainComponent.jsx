@@ -5,7 +5,7 @@ import { Outlet } from "react-router-dom";
 
 // import { useSelector, useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 // import { changeLang } from "../../store/LangSlice";
 
 const MainComponent = () => {

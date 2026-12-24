@@ -15,9 +15,8 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 
 import { moviesAction } from "../../store/MoviesSlice";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 
-// const API_KEY = "d4b6bc723ac291b078823a9b64bd3e08";
 const Movies = () => {
   // const [movies, setMovies] = useState([]);
   // const [page, setPage] = useState(1);
@@ -58,10 +57,6 @@ const Movies = () => {
   //       console.log(err);
   //     });
 
-  //   // axiosInstance
-  //   //   .get(`/movie/popular?api_key=${API_KEY}&page=${page}`)
-  //   //   .then((res) => console.log(res.data.results));
-  // }, [page]);
 
   const nextPage = () => {
     if (page < total_pages) setPage((prev) => prev + 1);
@@ -174,34 +169,5 @@ const Movies = () => {
   );
 };
 
-// export const moviesLoader = async (page = 1) => {
-//   const res = await axiosInstance.get(
-//     `/movie/popular?api_key=${API_KEY}&page=${page}`
-//   );
-//   return res.data.results;
-// };
-
-// eslint-disable-next-line react-refresh/only-export-components
-// export const moviesLoader = async ({ request }) => {
-//   const url = new URL(request.url);
-//   const page = url.searchParams.get("page") || 1;
-
-//   const res = await axiosInstance.get(
-//     `/movie/popular?api_key=${API_KEY}&page=${page}`
-//   );
-//   return res.data.results;
-// };
-
-// export const ErrorBoundary = () => {
-//   const error = useRouteError();
-
-//   return (
-//     <div className="container mx-auto p-6 mt-10 bg-[#132440] text-white shadow-md rounded-xl">
-//       <h1 className="text-4xl font-bold mb-8 text-center tracking-tight">
-//         Error: {error.status} - {error.statusText}
-//       </h1>
-//     </div>
-//   );
-// };
 
 export default Movies;

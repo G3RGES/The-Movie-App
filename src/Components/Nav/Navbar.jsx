@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { NavLink, useNavigate } from "react-router-dom";
 import { changeLang } from "../../store/LangSlice";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 import { userLogout } from "../../Services/auth";
 
 export default function Navbar() {

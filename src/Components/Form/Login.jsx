@@ -3,7 +3,7 @@ import Input from "./Input";
 import { userLogin } from "../../Services/auth";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import { ThemeContext } from "../../context/theme";
+import { ThemeContext } from "../../context/theme-context";
 // import { auth } from "../../Services/Firebase";
 
 const Login = () => {
